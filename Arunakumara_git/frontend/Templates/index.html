@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sign up page</title>
+</head>
+
+<body>
+    <p>welcome to sign up page</p>
+    <p>Today's day is {{ day_of_week }}</p>
+    <p id="clock"></p>
+
+    <div class="center">
+
+        <form action="/submit" method="POST">
+           <input type="text" name="name" id="name" placeholder="enter the name">
+           <input type="password" name="password" id="password" placeholder="enter the password"
+           <br>
+           <button type="submit" class="btn" value="submit">submit</button>
+           <a href="/get_data"><div style="text-align: center;"><button type="view"class="btn">View Data</button></div></a>
+        </form>
+        
+    </div>
+
+    <script>
+        // function updateClock() {
+        //     const now = new Date();
+
+        //     const hours = String(now.getHours()).padStart(2, '0');
+        //     const minutes = String(now.getMinutes()).padStart(2, '0');
+        //     const seconds = String(now.getSeconds()).padStart(2, '0');
+
+        //     document.getElementById('clock').innerHTML =
+        //         hours + ':' + minutes + ':' + seconds;
+        // }
+
+        // updateClock();
+        // setInterval(updateClock, 1000);
+        function updateClock() {
+            const now = new Date();
+
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+
+            hours = hours % 12;
+            hours = hours ? hours : 12; // Convert 0 to 12
+
+            document.getElementById('clock').innerHTML =
+                hours + ':' + minutes + ':' + seconds + ' ' + ampm;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+<style>
+        body {
+            background-color: black;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        p {
+            text-align: center;
+            font-size: 30px;
+            color: chocolate;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        form {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 300px;
+        }
+
+        label {
+            font-size: 18px;
+            color: black;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        input[type="password"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+
+</html>
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+</head>
+<body>
+    <h1>Student Registration</h1>
+    {% if error %}
+        <p style="color:red;">
+            {{ error }}
+        </p>
+    {% endif %}
+    <form action="/submit" method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name" required>
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Age:</label>
+        <input type="number" name="age" required>
+        <br><br>
+
+        <button type="submit">
+            Submit
+        </button>
+
+    </form>
+
+</body>
+</html> -->

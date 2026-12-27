@@ -64,7 +64,7 @@ def submit():
 
     return "Data submitted successfully!!!!"
 
-@app.route('/view'methods=['GET'])
+@app.route('/view', methods=['GET'])
 def view():
     data = list(collection.find())
     for item in data:

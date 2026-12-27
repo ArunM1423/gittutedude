@@ -73,8 +73,43 @@ def view():
         "data": data
     }
     return jsonify(data)
+######################################################################################################
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
 
+    item_name = request.form.get(
+        "itemName", ""
+    ).strip()
 
+    item_description = request.form.get(
+        "itemDescription", ""
+    ).strip()
+
+    if not item_name or not item_description:
+        return {
+            "error": "Item Name and Description are required"
+        }, 400
+
+    todo_data = {
+        "itemName": item_name,
+        "itemDescription": item_description
+    }
+
+    try:
+        result = collection.insert_one(todo_data)
+
+        return {
+            "message": "To-Do item stored successfully",
+            "id": str(result.inserted_id)
+        }, 201
+
+    except Exception:
+        app.logger.exception("Failed to save To-Do item")
+
+        return {
+            "error": "Database operation failed"
+        }, 500
+######################################################################################################
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port='9000',debug=True)

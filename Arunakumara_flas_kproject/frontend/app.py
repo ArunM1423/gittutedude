@@ -27,5 +27,41 @@ def get_data():
     response = requests.get(BACKEND_URL + '/view')
     return response.json()
 
+@app.route("/todo")
+def todo():
+    return render_template("todo.html")
+
+######################################################################################
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo():
+
+    data = {
+        "itemName": request.form.get("itemName", "").strip(),
+        "itemDescription": request.form.get(
+            "itemDescription", ""
+        ).strip()
+    }
+
+    if not data["itemName"] or not data["itemDescription"]:
+        return "Both fields are required", 400
+
+    try:
+        response = requests.post(
+            f"{BACKEND_URL}/submittodoitem",
+            data=data,
+            timeout=10
+        )
+
+        if response.status_code == 201:
+            return "To-Do item submitted successfully!"
+
+        return (
+            f"Backend returned an error: {response.text}",
+            response.status_code
+        )
+
+    except requests.RequestException:
+        return "Unable to connect to backend", 502
+################################################################################################
 if __name__ == '__main__':
     app.run(host='127.0.0.1',port='8000',debug=True)

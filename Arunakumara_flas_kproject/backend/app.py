@@ -64,7 +64,7 @@ def submit():
 
     return "Data submitted successfully!!!!"
 
-@app.route('/view')
+@app.route('/view'methods=['GET'])
 def view():
     data = list(collection.find())
     for item in data:
@@ -74,6 +74,13 @@ def view():
     }
     return jsonify(data)
 ######################################################################################################
+@app.route("/")
+def home():
+    return {
+        "message": "Flask Backend Running Successfully",
+        "status": "success"
+    }
+
 @app.route("/submittodoitem", methods=["POST"])
 def submit_todo_item():
 

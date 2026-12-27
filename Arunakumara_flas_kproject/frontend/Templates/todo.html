@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
     <title>To-Do Application</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
             background: #f4f6f9;
         }
+
         .container {
             width: 350px;
             margin: 100px auto;
@@ -18,12 +21,14 @@
             border-radius: 10px;
             box-shadow: 0 4px 12px #0002;
         }
+
         input, textarea {
             width: 100%;
             box-sizing: border-box;
             padding: 10px;
             margin: 10px 0;
         }
+
         button {
             background: #2563eb;
             color: white;
@@ -39,36 +44,36 @@
 <body>
 
 <div class="container">
+
     <h2>Add To-Do Item</h2>
+
     <form action="/submittodoitem" method="POST">
-        <label for="itemId">Item ID </label>
-<input type="text" id="itemId" name="itemId">
-<br><br>
-<label for="itemUuid">Item UUID </label>
-<input type="text" id="itemUuid" name="itemUuid">
-<br><br>
-<label for="itemHash">Item Hash </label>
-<input type="text" id="itemHash" name="itemHash">
-<br><br>
+
         <label for="itemName">Item Name</label>
+
         <input
             type="text"
             id="itemName"
             name="itemName"
             required
         >
+
         <label for="itemDescription">
             Item Description
         </label>
+
         <textarea
             id="itemDescription"
             name="itemDescription"
             required
         ></textarea>
+
         <button type="submit">
             Submit To-Do
         </button>
+
     </form>
+
 </div>
 
 </body>
